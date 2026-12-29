@@ -1,7 +1,7 @@
 ---
 title: "Reflections on PyCon Singapore 2026: Balancing Data Science and Pokémon Hunting"
 date: "2026-06-30"
-description: "A casual recount of my experience at PyCon Singapore 2023, where I spoke about foundational data techniques for AI engineers, responded to thought-provoking questions, and had some fun exploring the city’s quirks."
+description: "A casual recount of my experience at PyCon Singapore 2026, where I spoke about foundational data techniques for AI engineers, responded to thought-provoking questions, and had some fun exploring the city’s quirks."
 tags: [PyCon, Singapore, Data Science, AI, Travel]
 slug: pycon-singapore-2026-reflections
 ---

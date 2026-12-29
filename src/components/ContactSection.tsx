@@ -17,7 +17,6 @@ const staggerItem = {
 const ContactSection = () => {
   return (
     <motion.section
-      className="max-w-4xl"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}

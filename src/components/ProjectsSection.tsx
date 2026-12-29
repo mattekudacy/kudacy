@@ -55,7 +55,6 @@ const ProjectsSection = () => {
 
   return (
     <motion.section
-      className="max-w-4xl"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
@@ -68,7 +67,7 @@ const ProjectsSection = () => {
         <span aria-hidden="true">//</span>projects
       </motion.h2>
 
-      <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
+      <div className="grid md:grid-cols-2 md:gap-x-10">
         {projects.map((project) => (
           <motion.a
             key={project.id}
@@ -76,7 +75,7 @@ const ProjectsSection = () => {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-4 py-5 first:pt-0"
+            className="group flex items-start gap-4 py-5 border-t border-zinc-100 dark:border-zinc-800/60"
           >
             <FaGithub className="text-zinc-500 dark:text-zinc-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />
             <div className="flex-1 min-w-0">

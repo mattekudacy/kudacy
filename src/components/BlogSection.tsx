@@ -39,7 +39,7 @@ const BlogSection = () => {
 
   if (loading) {
     return (
-      <section className="max-w-4xl">
+      <section>
         <h2 className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3">
           //blog
         </h2>
@@ -57,7 +57,6 @@ const BlogSection = () => {
 
   return (
     <motion.section
-      className="max-w-4xl"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}

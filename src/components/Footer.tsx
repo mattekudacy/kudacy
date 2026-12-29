@@ -4,7 +4,7 @@ import React from 'react';
 
 const Footer = () => {
   return (
-    <footer className="p-6 md:p-12 border-t terminal-border mt-20">
+    <footer className="p-6 md:p-12 border-t terminal-border">
       <div className="flex flex-col md:flex-row justify-between items-center gap-6 opacity-80 hover:opacity-100 transition-opacity">
         <p className="text-xs">© {new Date().getFullYear()} CYRUS MANTE — BUILT WITH PRECISION</p>
         <div className="flex gap-8 text-xs">
