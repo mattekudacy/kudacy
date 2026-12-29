@@ -10,7 +10,7 @@
     "infer": "node ./test.js"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^3.0.63",
+    "@ai-sdk/groq": "^3.0.86",
     "@ai-sdk/react": "^3.0.179",
     "@octokit/rest": "^22.0.1",
     "@tailwindcss/typography": "^0.5.19",
