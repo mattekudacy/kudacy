@@ -3,7 +3,7 @@
 
 **Location:** Valenzuela City, Philippines  
 **Phone:** (+63) 9627-630-923  
-**Email:** cyrus2952@gmail.com  
+**Email:** hello.cyrusm@gmail.com  
 **LinkedIn:** [linkedin.com/in/cyrusmante](http://linkedin.com/in/cyrusmante)  
 **GitHub:** [github.com/mattekudacy](http://github.com/mattekudacy)  
 

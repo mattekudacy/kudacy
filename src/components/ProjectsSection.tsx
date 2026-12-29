@@ -55,7 +55,6 @@ const ProjectsSection = () => {
 
   return (
     <motion.section
-      className="max-w-4xl"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
@@ -63,12 +62,12 @@ const ProjectsSection = () => {
     >
       <motion.h2
         variants={staggerItem}
-        className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
+        className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
         <span aria-hidden="true">//</span>projects
       </motion.h2>
 
-      <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
+      <div className="grid md:grid-cols-2 md:gap-x-10">
         {projects.map((project) => (
           <motion.a
             key={project.id}
@@ -76,9 +75,9 @@ const ProjectsSection = () => {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-4 py-5 first:pt-0"
+            className="group flex items-start gap-4 py-5 border-t border-zinc-300 dark:border-zinc-800/60"
           >
-            <FaGithub className="text-zinc-500 dark:text-zinc-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />
+            <FaGithub className="text-zinc-600 dark:text-zinc-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />
             <div className="flex-1 min-w-0">
               <span className="font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-primary transition-colors text-sm">
                 {project.title}
@@ -90,14 +89,14 @@ const ProjectsSection = () => {
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono text-xs text-zinc-500 uppercase tracking-widest"
+                    className="font-mono text-xs text-zinc-600 uppercase tracking-widest"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
-            <FaArrowRight className="text-zinc-500 dark:text-zinc-400 group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0 mt-2 text-xs" />
+            <FaArrowRight className="text-zinc-600 dark:text-zinc-400 group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0 mt-2 text-xs" />
           </motion.a>
         ))}
       </div>

@@ -10,7 +10,7 @@ module.exports = {
     extend: {
       colors: {
         primary: "#34d399",
-        "background-light": "#f4f4f5",
+        "background-light": "#ebe8e2",
         "background-dark": "#0a0a0a",
       },
       fontFamily: {
