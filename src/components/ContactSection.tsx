@@ -25,11 +25,11 @@ const ContactSection = () => {
     >
       <motion.h2
         variants={staggerItem}
-        className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-2 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
+        className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-2 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
         <span aria-hidden="true">//</span>contact
       </motion.h2>
-      <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-600 text-sm mb-8 font-light">
+      <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-400 text-sm mb-8 font-light">
         have a project in mind? i&apos;d love to hear about it.
       </motion.p>
 
@@ -39,7 +39,7 @@ const ContactSection = () => {
           href="mailto:cyrus2952@gmail.com"
           className="flex items-center gap-4 text-zinc-700 dark:text-zinc-400 hover:text-primary transition-colors text-sm py-4 first:pt-0"
         >
-          <FaEnvelope className="text-zinc-400 dark:text-zinc-600 flex-shrink-0" />
+          <FaEnvelope className="text-zinc-500 dark:text-zinc-400 flex-shrink-0" />
           <span>cyrus2952@gmail.com</span>
         </motion.a>
 
@@ -50,7 +50,7 @@ const ContactSection = () => {
           rel="noopener noreferrer"
           className="flex items-center gap-4 text-zinc-700 dark:text-zinc-400 hover:text-primary transition-colors text-sm py-4"
         >
-          <FaGithub className="text-zinc-400 dark:text-zinc-600 flex-shrink-0" />
+          <FaGithub className="text-zinc-500 dark:text-zinc-400 flex-shrink-0" />
           <span>github.com/mattekudacy</span>
         </motion.a>
 
@@ -61,7 +61,7 @@ const ContactSection = () => {
           rel="noopener noreferrer"
           className="flex items-center gap-4 text-zinc-700 dark:text-zinc-400 hover:text-primary transition-colors text-sm py-4"
         >
-          <FaLinkedin className="text-zinc-400 dark:text-zinc-600 flex-shrink-0" />
+          <FaLinkedin className="text-zinc-500 dark:text-zinc-400 flex-shrink-0" />
           <span>linkedin.com/in/cyrusmante</span>
         </motion.a>
       </div>
@@ -69,7 +69,7 @@ const ContactSection = () => {
       <motion.div variants={staggerItem} className="mt-8">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-          <span className="text-zinc-500 dark:text-zinc-600 text-xs">status: available for work</span>
+          <span className="text-zinc-500 dark:text-zinc-400 text-xs">status: available for work</span>
         </div>
       </motion.div>
     </motion.section>

@@ -8,7 +8,7 @@ slug: pycon-singapore-2026-reflections
 
 Last week, I had the privilege of attending PyCon Singapore 2026. It was my second trip to Singapore, and I was incredibly excited for both professional and personal reasons! I was there to give a talk about something I’m super passionate about: why we don’t always need large language models (LLMs) to understand data. But let’s be honest, I was equally excited for the bubble tea, some long-overdue Pokémon shopping, and scouting out the geeky treasures the city has to offer.
 
-<img src="/images/blog1/blog1image.jpeg" width="500" alt="PyConSG 2026 speaker card for Cyrus Mante: You Don&#39;t Need an LLM to Understand Your Data" style="display:block; margin:0 auto;" />
+<img src="/images/blog1/blog1image.webp" width="500" alt="PyConSG 2026 speaker card for Cyrus Mante: You Don&#39;t Need an LLM to Understand Your Data" style="display:block; margin:0 auto;" />
 
 ## My Talk: Why Start with Foundations Before AI
 
@@ -24,7 +24,7 @@ But honestly, the bigger challenge isn’t the techniques themselves—it’s ho
 
 No, I haven’t fully mastered these topics yet. But the thoughtful questions from curious attendees reminded me of why I love this work: there’s always something more to learn and ways to improve. I’m already looking forward to polishing my talk even further for the next one.
 
-<img src="/images/blog1/blog2image.jpg" width="500" alt="Cyrus Mante speaking with a microphone in front of a projector screen at PyCon SG 2026" style="display:block; margin:0 auto;" />
+<img src="/images/blog1/blog2image.webp" width="500" alt="Cyrus Mante speaking with a microphone in front of a projector screen at PyCon SG 2026" style="display:block; margin:0 auto;" />
 
 ## Adventures in Singapore: Pokémon, Oatside, and Tamagotchis
 
@@ -34,7 +34,7 @@ I also picked up some fun goodies to remember this trip. For one, I finally got 
 
 Singapore’s vibrant mix of tech events and geek culture keeps me coming back, and I know I’ll return. Hopefully, the Pokémon Center will be open next time, but even if it’s not, I’ve heard about an upcoming Pokémon Fun Run for their 30th anniversary, and maybe I’ll plan around F1 season too. Until then, I’ll keep honing my skills, evolving my talks, and maybe training my Mudkip!
 
-<img src="/images/blog1/blog3image.jpg" width="500" alt="Two Mudkip plushies side by side on a white table" style="display:block; margin:0 auto;" />
+<img src="/images/blog1/blog3image.webp" width="500" alt="Two Mudkip plushies side by side on a white table" style="display:block; margin:0 auto;" />
 
 ---
 

@@ -19,22 +19,22 @@ const SITE_URL = "https://mattekudacy.is-a.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Cyrus Mante | AI Engineer & Data Scientist",
+    default: "Cyrus Mante | ML Engineer",
     template: "%s | Cyrus Mante",
   },
-  description: "Professional portfolio of Cyrus Mante, experienced AI Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
+  description: "Professional portfolio of Cyrus Mante, experienced ML Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
   icons: { icon: '/favicon.ico' },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Cyrus Mante",
-    title: "Cyrus Mante | AI Engineer & Data Scientist",
-    description: "Professional portfolio of Cyrus Mante, experienced AI Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
+    title: "Cyrus Mante | ML Engineer",
+    description: "Professional portfolio of Cyrus Mante, experienced ML Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cyrus Mante | AI Engineer & Data Scientist",
-    description: "Professional portfolio of Cyrus Mante, experienced AI Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
+    title: "Cyrus Mante | ML Engineer",
+    description: "Professional portfolio of Cyrus Mante, experienced ML Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
   },
   alternates: {
     canonical: SITE_URL,
@@ -49,7 +49,7 @@ const personSchema = {
   "@type": "Person",
   name: "Cyrus Mante",
   url: SITE_URL,
-  jobTitle: "AI Engineer & Data Scientist",
+  jobTitle: "ML Engineer",
   sameAs: [
     "https://github.com/mattekudacy",
     "https://linkedin.com/in/cyrusmante",

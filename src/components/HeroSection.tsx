@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Footer from "./Footer";
 
 interface HeroSectionProps {
@@ -21,7 +22,7 @@ const staggerItem = {
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
   <motion.h2
     variants={staggerItem}
-    className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-6 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
+    className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-6 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
   >
     {children}
   </motion.h2>
@@ -103,19 +104,19 @@ const HeroSection = ({ children }: HeroSectionProps) => {
           variants={staggerContainer}
         >
           <motion.div variants={staggerItem} className="p-4 md:p-6 border-b border-r terminal-border md:border-b-0">
-            <p className="font-mono text-[10px] text-gray-500 dark:text-gray-500 mb-1">//portfolio</p>
+            <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1">//portfolio</p>
             <a className="font-mono text-xs md:text-sm hover:text-primary transition-colors" href="https://mattekudacy.is-a.dev">
               mattekudacy.is-a.dev
             </a>
           </motion.div>
           <motion.div variants={staggerItem} className="p-4 md:p-6 border-b terminal-border md:border-b-0 md:border-r">
-            <p className="font-mono text-[10px] text-gray-500 dark:text-gray-500 mb-1">//contact</p>
+            <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1">//contact</p>
             <a className="font-mono text-xs md:text-sm hover:text-primary transition-colors" href="mailto:cyrus2952@gmail.com">
               cyrus2952@gmail.com
             </a>
           </motion.div>
           <motion.div variants={staggerItem} className="p-4 md:p-6 border-r terminal-border">
-            <p className="font-mono text-[10px] text-gray-500 dark:text-gray-500 mb-1">//github</p>
+            <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1">//github</p>
             <a
               className="font-mono text-xs md:text-sm hover:text-primary transition-colors break-all"
               href="https://github.com/mattekudacy"
@@ -126,10 +127,10 @@ const HeroSection = ({ children }: HeroSectionProps) => {
             </a>
           </motion.div>
           <motion.div variants={staggerItem} className="p-4 md:p-6">
-            <p className="font-mono text-[10px] text-gray-500 dark:text-gray-500 mb-1">//location</p>
+            <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1">//location</p>
             <p className="font-mono text-xs md:text-sm flex justify-between items-center">
               <span>Philippines</span>
-              <span className="text-[10px] opacity-50 uppercase hidden sm:inline">{time}</span>
+              <span className="text-xs opacity-70 uppercase hidden sm:inline">{time}</span>
             </p>
           </motion.div>
         </motion.header>
@@ -154,8 +155,11 @@ const HeroSection = ({ children }: HeroSectionProps) => {
                 }}
               />
               <div className="absolute -inset-1 bg-primary/20 rounded-full blur opacity-0 group-hover:opacity-100 transition duration-500" />
-              <img
+              <Image
                 alt="Cyrus Mante"
+                width={160}
+                height={160}
+                priority
                 className="w-32 h-32 md:w-40 md:h-40 rounded-full border-2 border-zinc-200 dark:border-zinc-800 grayscale hover:grayscale-0 transition-all duration-500 object-cover relative"
                 src="/images/me-cropped.jpg"
               />
@@ -168,8 +172,8 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               <h1 className="font-mono text-3xl md:text-5xl font-light text-zinc-900 dark:text-white mb-2">
                 &lt;Cyrus Mante&gt;
               </h1>
-              <p className="font-mono text-zinc-500 dark:text-zinc-500 text-lg md:text-xl font-light">
-                //ai engineer &amp; data scientist
+              <p className="font-mono text-zinc-500 dark:text-zinc-400 text-lg md:text-xl font-light">
+                //ml engineer
               </p>
               <a
                 href="https://docs.google.com/document/d/1DhbWY81LX608xCGZq3zYWxomhyi0VqsXO1zBR0d8UHQ/preview"
@@ -226,13 +230,13 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               >
                 {/* Job 1 */}
                 <motion.div variants={staggerItem} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-12">
-                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-600 text-xs mt-1">
+                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-400 text-xs mt-1">
                     oct 2025 - present
                   </div>
                   <div className="md:col-span-9">
                     <div className="border border-zinc-200 dark:border-zinc-800 p-4 inline-block mb-6 hover:border-primary transition-colors">
                       <span className="font-medium text-zinc-900 dark:text-zinc-100">Cambridge University Press</span>
-                      <span className="font-mono text-zinc-400 dark:text-zinc-600 ml-2">//ai software developer</span>
+                      <span className="font-mono text-zinc-500 dark:text-zinc-400 ml-2">//ai software developer</span>
                     </div>
                     <ul className="space-y-4">
                       <li className="flex items-start gap-4">
@@ -257,13 +261,13 @@ const HeroSection = ({ children }: HeroSectionProps) => {
 
                 {/* Job 2 */}
                 <motion.div variants={staggerItem} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-12">
-                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-600 text-xs mt-1">
+                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-400 text-xs mt-1">
                     sept 2024 - sept 2025
                   </div>
                   <div className="md:col-span-9">
                     <div className="border border-zinc-200 dark:border-zinc-800 p-4 inline-block mb-6 hover:border-primary transition-colors">
                       <span className="font-medium text-zinc-900 dark:text-zinc-100">Accenture</span>
-                      <span className="font-mono text-zinc-400 dark:text-zinc-600 ml-2">//ai/ml computational science analyst</span>
+                      <span className="font-mono text-zinc-500 dark:text-zinc-400 ml-2">//ai/ml computational science analyst</span>
                     </div>
                     <ul className="space-y-4">
                       <li className="flex items-start gap-4">
@@ -288,13 +292,13 @@ const HeroSection = ({ children }: HeroSectionProps) => {
 
                 {/* Job 3 */}
                 <motion.div variants={staggerItem} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-12">
-                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-600 text-xs mt-1">
+                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-400 text-xs mt-1">
                     sept 2022 - aug 2024
                   </div>
                   <div className="md:col-span-9">
                     <div className="border border-zinc-200 dark:border-zinc-800 p-4 inline-block mb-6 hover:border-primary transition-colors">
                       <span className="font-medium text-zinc-900 dark:text-zinc-100">Freelance</span>
-                      <span className="font-mono text-zinc-400 dark:text-zinc-600 ml-2">//ml engineer &amp; computer vision developer</span>
+                      <span className="font-mono text-zinc-500 dark:text-zinc-400 ml-2">//ml engineer &amp; computer vision developer</span>
                     </div>
                     <ul className="space-y-4">
                       <li className="flex items-start gap-4">
@@ -339,13 +343,13 @@ const HeroSection = ({ children }: HeroSectionProps) => {
 
                 {/* Job 4 */}
                 <motion.div variants={staggerItem} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-12">
-                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-600 text-xs mt-1">
+                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-400 text-xs mt-1">
                     dec 2021 - mar 2024
                   </div>
                   <div className="md:col-span-9">
                     <div className="border border-zinc-200 dark:border-zinc-800 p-4 inline-block mb-6 hover:border-primary transition-colors">
                       <span className="font-medium text-zinc-900 dark:text-zinc-100">Early Roles</span>
-                      <span className="font-mono text-zinc-400 dark:text-zinc-600 ml-2">//ml &amp; data science</span>
+                      <span className="font-mono text-zinc-500 dark:text-zinc-400 ml-2">//ml &amp; data science</span>
                     </div>
                     <ul className="space-y-4">
                       <li className="flex items-start gap-4">
@@ -372,13 +376,13 @@ const HeroSection = ({ children }: HeroSectionProps) => {
 
                 {/* Job 5 */}
                 <motion.div variants={staggerItem} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-600 text-xs mt-1">
+                  <div className="md:col-span-3 font-mono text-zinc-500 dark:text-zinc-400 text-xs mt-1">
                     aug 2022 - present
                   </div>
                   <div className="md:col-span-9">
                     <div className="border border-zinc-200 dark:border-zinc-800 p-4 inline-block mb-6 hover:border-primary transition-colors">
                       <span className="font-medium text-zinc-900 dark:text-zinc-100">Multiple Teaching Gigs</span>
-                      <span className="font-mono text-zinc-400 dark:text-zinc-600 ml-2">//data science instructor</span>
+                      <span className="font-mono text-zinc-500 dark:text-zinc-400 ml-2">//data science instructor</span>
                     </div>
                     <ul className="space-y-4">
                       <li className="flex items-start gap-4">
@@ -414,27 +418,27 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               <SectionHeading>//technologies</SectionHeading>
               <motion.div variants={staggerItem} className="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-6">
                 <div>
-                  <p className="font-mono font-medium text-[10px] text-zinc-500 mb-2 uppercase tracking-widest">AI/ML</p>
+                  <p className="font-mono font-medium text-xs text-zinc-500 mb-2 uppercase tracking-widest">AI/ML</p>
                   <p className="text-sm font-light">Python, TensorFlow, PyTorch, Scikit-learn</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-[10px] text-zinc-500 mb-2 uppercase tracking-widest">Frontend</p>
+                  <p className="font-mono font-medium text-xs text-zinc-500 mb-2 uppercase tracking-widest">Frontend</p>
                   <p className="text-sm font-light">React, Next.js, TypeScript, TailwindCSS</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-[10px] text-zinc-500 mb-2 uppercase tracking-widest">Backend</p>
+                  <p className="font-mono font-medium text-xs text-zinc-500 mb-2 uppercase tracking-widest">Backend</p>
                   <p className="text-sm font-light">Node.js, Django, FastAPI, PostgreSQL</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-[10px] text-zinc-500 mb-2 uppercase tracking-widest">Cloud</p>
+                  <p className="font-mono font-medium text-xs text-zinc-500 mb-2 uppercase tracking-widest">Cloud</p>
                   <p className="text-sm font-light">AWS, Docker, GCP, Azure</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-[10px] text-zinc-500 mb-2 uppercase tracking-widest">Coding Assistants</p>
+                  <p className="font-mono font-medium text-xs text-zinc-500 mb-2 uppercase tracking-widest">Coding Assistants</p>
                   <p className="text-sm font-light">Claude Code, Codex, Ollama</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-[10px] text-zinc-500 mb-2 uppercase tracking-widest">AI Agent Stack</p>
+                  <p className="font-mono font-medium text-xs text-zinc-500 mb-2 uppercase tracking-widest">AI Agent Stack</p>
                   <p className="text-sm font-light">LangChain, LangGraph, Langfuse</p>
                 </div>
               </motion.div>

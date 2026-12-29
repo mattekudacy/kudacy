@@ -63,7 +63,7 @@ const ProjectsSection = () => {
     >
       <motion.h2
         variants={staggerItem}
-        className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
+        className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
         <span aria-hidden="true">//</span>projects
       </motion.h2>
@@ -78,7 +78,7 @@ const ProjectsSection = () => {
             rel="noopener noreferrer"
             className="group flex items-start gap-4 py-5 first:pt-0"
           >
-            <FaGithub className="text-zinc-400 dark:text-zinc-600 mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />
+            <FaGithub className="text-zinc-500 dark:text-zinc-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />
             <div className="flex-1 min-w-0">
               <span className="font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-primary transition-colors text-sm">
                 {project.title}
@@ -90,14 +90,14 @@ const ProjectsSection = () => {
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest"
+                    className="font-mono text-xs text-zinc-500 uppercase tracking-widest"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
-            <FaArrowRight className="text-zinc-400 dark:text-zinc-600 group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0 mt-2 text-xs" />
+            <FaArrowRight className="text-zinc-500 dark:text-zinc-400 group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0 mt-2 text-xs" />
           </motion.a>
         ))}
       </div>

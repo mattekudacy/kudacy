@@ -33,7 +33,7 @@ export default function BlogPostClient({ post }: { post: Post }) {
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] text-zinc-500 dark:text-zinc-600 border border-zinc-200 dark:border-zinc-800 px-2 py-0.5"
+                    className="text-xs text-zinc-500 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 px-2 py-0.5"
                   >
                     {tag}
                   </span>
@@ -43,7 +43,7 @@ export default function BlogPostClient({ post }: { post: Post }) {
             <h1 className="text-2xl md:text-3xl font-light text-zinc-900 dark:text-white mb-3">
               {post.title}
             </h1>
-            <time className="text-zinc-500 dark:text-zinc-600 text-xs">
+            <time className="text-zinc-500 dark:text-zinc-400 text-xs">
               {formatDate(post.publishedAt)}
             </time>
           </header>
