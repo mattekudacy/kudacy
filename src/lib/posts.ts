@@ -31,6 +31,12 @@ export interface Post {
   contentHtml?: string;
 }
 
+// YAML parses an unquoted `date: 2026-12-29` as a Date object; normalize to YYYY-MM-DD.
+function normalizeDate(value: unknown): string {
+  if (value instanceof Date) return isNaN(value.getTime()) ? '' : value.toISOString().slice(0, 10);
+  return typeof value === 'string' ? value : '';
+}
+
 function ensureDir() {
   if (!fs.existsSync(postsDir)) fs.mkdirSync(postsDir, { recursive: true });
 }
@@ -48,7 +54,7 @@ export function getAllPosts(): Post[] {
         slug,
         title: data.title ?? slug,
         excerpt: data.excerpt ?? data.description ?? '',
-        publishedAt: data.date ?? '',
+        publishedAt: normalizeDate(data.date),
         tags: data.tags ?? [],
       };
     })
@@ -72,7 +78,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     slug,
     title: data.title ?? slug,
     excerpt: data.excerpt ?? data.description ?? '',
-    publishedAt: data.date ?? '',
+    publishedAt: normalizeDate(data.date),
     tags: data.tags ?? [],
     contentHtml: processed.toString(),
   };
