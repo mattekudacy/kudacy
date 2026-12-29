@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FiSun, FiMoon, FiMail, FiGithub, FiMapPin } from "react-icons/fi";
-import Link from "next/link";
 import Footer from "./Footer";
 
 interface HeroSectionProps {
@@ -29,19 +28,6 @@ const SectionHeading = ({ children }: { children: React.ReactNode }) => (
     {children}
   </motion.h2>
 );
-
-const talks = [
-  {
-    event: "PyCon JP 2026 · Hiroshima · Aug 22, 2026",
-    title: "Retry Is Not a Strategy: Classifying and Recovering from AI Agent Failures in Python",
-    href: "/blog/retry-is-not-a-strategy",
-  },
-  {
-    event: "PyCon SG 2026 · Singapore",
-    title: "You Don't Need an LLM to Understand Your Data",
-    href: "/blog/pycon-singapore-2026-reflections",
-  },
-];
 
 const jobs = [
   {
@@ -254,26 +240,6 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               </div>
             </motion.section>
 
-
-            {/* Talks */}
-            <motion.section
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={staggerContainer}
-            >
-              <SectionHeading><span aria-hidden="true">//</span>talks</SectionHeading>
-              <ul className="grid md:grid-cols-2 gap-4">
-                {talks.map((talk) => (
-                  <motion.li key={talk.href} variants={staggerItem}>
-                    <Link href={talk.href} className="group block h-full border border-zinc-300 dark:border-zinc-800 p-4 hover:border-primary transition-colors">
-                      <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400">{talk.event}</p>
-                      <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-primary transition-colors">{talk.title}</p>
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.section>
 
             {/* Work Experience */}
             <motion.section
