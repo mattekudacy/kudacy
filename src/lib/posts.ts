@@ -3,9 +3,12 @@ import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import remarkGfm from 'remark-gfm';
-import remarkHtml from 'remark-html';
-import { defaultSchema } from 'hast-util-sanitize';
-import type { Schema } from 'hast-util-sanitize';
+import remarkRehype from 'remark-rehype';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import rehypeStringify from 'rehype-stringify';
+
+type Schema = typeof defaultSchema;
 
 // GitHub-style sanitization (no <script>, event handlers, javascript: URLs), plus the
 // attributes posts actually use for centered images.
@@ -60,7 +63,10 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 
   const raw = fs.readFileSync(filePath, 'utf-8');
   const { data, content } = matter(raw);
-  const processed = await remark().use(remarkGfm).use(remarkHtml, { sanitize: sanitizeSchema }).process(content);
+  const processed = await remark().use(remarkGfm).use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSanitize, sanitizeSchema)
+    .use(rehypeStringify).process(content);
 
   return {
     slug,
