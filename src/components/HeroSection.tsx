@@ -116,7 +116,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
       {/* Scanline effect */}
       <div className="scanline" />
 
-      <div className="max-w-6xl mx-auto border-x terminal-border min-h-[100dvh]">
+      <div className="max-w-4xl mx-auto border-x terminal-border min-h-[100dvh]">
         {/* Header */}
         <motion.header
           className="flex items-stretch border-b terminal-border"
@@ -131,24 +131,20 @@ const HeroSection = ({ children }: HeroSectionProps) => {
             <span className="flex items-center gap-1.5"><FiMapPin aria-hidden="true" />Philippines</span>
           </motion.nav>
           {/* Desktop: labelled cells */}
-          <div className="hidden md:grid flex-1 grid-cols-4">
-            <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
-              <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>portfolio</p>
-              <a className="font-mono text-sm hover:text-primary transition-colors" href="https://mattekudacy.is-a.dev">mattekudacy.is-a.dev</a>
-            </motion.div>
+          <div className="hidden md:grid flex-1 grid-cols-3">
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
               <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>contact</p>
               <a className="font-mono text-sm hover:text-primary transition-colors" href="mailto:cyrus2952@gmail.com">cyrus2952@gmail.com</a>
             </motion.div>
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
               <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>github</p>
-              <a className="font-mono text-sm hover:text-primary transition-colors break-all" href="https://github.com/mattekudacy" target="_blank" rel="noopener noreferrer">github.com/mattekudacy</a>
+              <a className="font-mono text-sm hover:text-primary transition-colors whitespace-nowrap" href="https://github.com/mattekudacy" target="_blank" rel="noopener noreferrer">github.com/mattekudacy</a>
             </motion.div>
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
               <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>location</p>
               <p className="font-mono text-sm flex justify-between items-center gap-2">
                 <span>Philippines</span>
-                <span className="text-xs text-zinc-600 dark:text-zinc-400 uppercase">{time}</span>
+                <span className="text-xs text-zinc-600 dark:text-zinc-400 uppercase whitespace-nowrap">{time}</span>
               </p>
             </motion.div>
           </div>
@@ -164,7 +160,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
         </motion.header>
 
         {/* Main content */}
-        <main className="px-6 pt-6 pb-16 md:px-12 md:pt-12 max-w-4xl">
+        <main className="px-6 pt-6 pb-16 md:px-12 md:pt-12">
           {/* Hero - Profile + Name */}
           <section className="flex flex-col md:flex-row items-center gap-6 md:gap-8 mb-12 md:mb-16 mt-4 md:mt-8">
             <motion.div

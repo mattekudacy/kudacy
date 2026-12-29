@@ -17,7 +17,7 @@ export default function BlogPageClient({ initialPosts }: { initialPosts: Post[] 
       : '';
 
   return (
-    <div className="max-w-6xl mx-auto border-x terminal-border min-h-screen">
+    <div className="max-w-4xl mx-auto border-x terminal-border min-h-screen">
       <main className="p-6 md:p-12">
         <div className="mb-10">
           <Link
