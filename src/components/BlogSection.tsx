@@ -40,7 +40,7 @@ const BlogSection = () => {
   if (loading) {
     return (
       <section className="max-w-4xl">
-        <h2 className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3">
+        <h2 className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3">
           //blog
         </h2>
         <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
@@ -65,11 +65,11 @@ const BlogSection = () => {
     >
       <motion.h2
         variants={staggerItem}
-        className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-2 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
+        className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-2 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
         <span aria-hidden="true">//</span>blog
       </motion.h2>
-      <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-600 text-sm mb-8 font-light">
+      <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-400 text-sm mb-8 font-light">
         sharing insights from talks, projects, and learnings in AI/ML.
       </motion.p>
 
@@ -80,7 +80,7 @@ const BlogSection = () => {
               <motion.div key={post.slug} variants={staggerItem}>
                 <Link href={`/blog/${post.slug}`} className="group flex items-start justify-between gap-4 py-5 first:pt-0">
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-zinc-500 dark:text-zinc-600 text-xs">
+                    <span className="font-mono text-zinc-500 dark:text-zinc-400 text-xs">
                       {formatDate(post.publishedAt)}
                     </span>
                     <h3 className="font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-primary transition-colors mt-1 text-sm">
@@ -88,7 +88,7 @@ const BlogSection = () => {
                     </h3>
                     <p className="text-zinc-600 dark:text-zinc-400 text-sm mt-1 font-light">{post.excerpt}</p>
                   </div>
-                  <FaArrowRight className="text-zinc-400 dark:text-zinc-600 group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0 mt-2 text-xs" />
+                  <FaArrowRight className="text-zinc-500 dark:text-zinc-400 group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0 mt-2 text-xs" />
                 </Link>
               </motion.div>
             ))}
@@ -101,7 +101,7 @@ const BlogSection = () => {
           </motion.div>
         </>
       ) : (
-        <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-600 text-sm">
+        <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-400 text-sm">
           no posts yet. check back soon.
         </motion.p>
       )}
