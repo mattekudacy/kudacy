@@ -82,12 +82,16 @@ const HeroSection = ({ children }: HeroSectionProps) => {
 
       {/* Theme toggle button */}
       <button
+        type="button"
         onClick={toggleTheme}
+        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        tabIndex={showToggle ? 0 : -1}
+        aria-hidden={!showToggle}
         className={`fixed bottom-8 right-8 z-50 p-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-primary transition-all duration-300 font-mono text-xs ${
           showToggle ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
-        [TOGGLE_THEME]
+        <span aria-hidden="true">[TOGGLE_THEME]</span>
       </button>
 
       <div className="max-w-6xl mx-auto border-x terminal-border min-h-[100dvh]">
@@ -168,7 +172,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
                 //ai engineer &amp; data scientist
               </p>
               <a
-                href="https://docs.google.com/document/d/1DhbWY81LX608xCGZq3zYWxomhyi0VqsXO1zBR0d8UHQ/edit?usp=sharing"
+                href="https://docs.google.com/document/d/1DhbWY81LX608xCGZq3zYWxomhyi0VqsXO1zBR0d8UHQ/preview"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono inline-block mt-4 border border-zinc-200 dark:border-zinc-800 hover:border-primary px-4 py-2 text-xs text-zinc-500 dark:text-zinc-400 hover:text-primary transition-colors"

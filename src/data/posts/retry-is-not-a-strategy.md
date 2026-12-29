@@ -8,23 +8,23 @@ slug: "retry-is-not-a-strategy"
 
 ## A Dream Trip, A Nerve‑Racking Talk
 
-<img src="/images/blog/774266417-1488517373306800-5033087096224172286-n.jpg" width="600" alt="774266417_1488517373306800_5033087096224172286_n" style="display:block; margin:0 auto;" />
+<img src="/images/blog/774266417-1488517373306800-5033087096224172286-n.jpg" width="600" alt="PyCon JP 2026 speaker card for Cyrus Mante: Retry Is Not a Strategy, Day 2 Track D, Aug 22, 11:15 to 11:45" style="display:block; margin:0 auto;" />
 <i>Official pubmat from PyCon JP Team.</i>
 
 
 I still remember the first time I saw a picture of the **Glico Man** in Osaka’s Dōtonbori. It was the postcard I kept in my room the night before I was supposed to board a plane to Japan for **PyCon JP 2026**. My childhood was spent hunting Pokémon, battling in *Monster Hunter*, and losing myself in countless anime series. So when the plane finally touched down, I felt like a kid in a candy store—only this store sold ramen, okonomiyaki, and memories.
 
-<img src="/images/blog/unknown-4.jpg" width="600" alt="Unknown-4" style="display:block; margin:0 auto;" />
+<img src="/images/blog/unknown-4.jpg" width="600" alt="Video game screenshot of Kiryu taking a selfie under the giant crab sign in Sotenbori" style="display:block; margin:0 auto;" />
 
 
-<img src="/images/blog/unknown-5.jpg" width="600" alt="Unknown-5" style="display:block; margin:0 auto;" />
+<img src="/images/blog/unknown-5.jpg" width="600" alt="Selfie in front of the giant mechanical crab sign at Kani Doraku in Dotonbori, Osaka" style="display:block; margin:0 auto;" />
 
 <i> *plays Baka Mitai in the background* </i>
 
 
 I had a very specific selfie on my checklist: a photo in front of the giant **crab restaurant** (Sōtenbori) that only true *Yakuza : Like a Dragon* fans would recognize. The Glico Man was there, of course, but I wanted that “if you know, you know” shot. After a quick selfie, I headed to the conference venue, my mind buzzing with the slides I had rehearsed a thousand times.
 
-<img src="/images/blog/unknown-3.jpg" width="600" alt="Unknown-3" style="display:block; margin:0 auto;" />
+<img src="/images/blog/unknown-3.jpg" width="600" alt="PyCon JP 2026 logo projected on the main stage screen at the conference hall" style="display:block; margin:0 auto;" />
 
 <i> Sorry for the blurry photo. </i>
 
@@ -186,14 +186,14 @@ The night after the presentation, I finally allowed myself to sleep—in a tiny 
 
 Seeing a **Mudkip** plush in the Pokémon Center brought a grin back to my face; it was the perfect reward after the pressure of the conference. The locals were warm, the food unforgettable, and the experience reminded me why I fell in love with Japan in the first place.
 
-<img src="/images/blog/unknown-6.jpg" width="600" alt="Unknown-6" style="display:block; margin:0 auto;" />
+<img src="/images/blog/unknown-6.jpg" width="600" alt="Sprigatito, Fuecoco, Pikachu, Meowth and Quaxly statues on display at Pokemon Center Osaka" style="display:block; margin:0 auto;" />
 
 <i> I forgot to take pics of the mudkip, but here's a picture of other Pokemon </i>
 
 
 During the **Sprint** day (Sunday 23 August), we decided to ditch any further coding and be tourists for a few hours. We took a short boat ride to **Miyajima** and stood before the iconic **floating torii gate** of Itsukushima Shrine. The sight of the massive red gate seemingly hovering on water was breathtaking. While wandering the island, we encountered the friendly, cute deer that roam freely—each one pausing for a quick photo before hopping away. It was a serene contrast to the intense technical discussions of the conference, and a reminder that exploring new places can recharge the mind.
 
-<img src="/images/blog/unknown-2.jpg" width="600" alt="Unknown-2" style="display:block; margin:0 auto;" />
+<img src="/images/blog/unknown-2.jpg" width="600" alt="Itsukushima Shrine floating torii gate at low tide, with people wading near its base" style="display:block; margin:0 auto;" />
 
 <i> Too bad its low tide. Maybe next time? </i>
 

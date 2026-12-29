@@ -67,7 +67,7 @@ const BlogSection = () => {
         variants={staggerItem}
         className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-2 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
-        //blog
+        <span aria-hidden="true">//</span>blog
       </motion.h2>
       <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-600 text-sm mb-8 font-light">
         sharing insights from talks, projects, and learnings in AI/ML.

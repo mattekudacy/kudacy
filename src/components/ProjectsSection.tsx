@@ -65,7 +65,7 @@ const ProjectsSection = () => {
         variants={staggerItem}
         className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-8 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
-        //projects
+        <span aria-hidden="true">//</span>projects
       </motion.h2>
 
       <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60">

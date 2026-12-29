@@ -1,3 +1,4 @@
+import { checkAgentAuth } from '@/lib/agent-auth'
 import { createOpenAI } from '@ai-sdk/openai'
 import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, streamText, stepCountIs, UIMessage } from 'ai'
 import { agentTools, RESEARCH_TOOL_NAMES } from '@/lib/agent-tools'
@@ -86,10 +87,8 @@ function textOnlyResponse(text: string) {
 }
 
 export async function POST(req: Request) {
-  const secret = req.headers.get('x-secret')
-  if (!secret || secret !== process.env.AGENT_PASSWORD) {
-    return new Response('Unauthorized', { status: 401 })
-  }
+  const denied = checkAgentAuth(req)
+  if (denied) return denied
 
   let messages: UIMessage[]
   try {

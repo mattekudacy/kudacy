@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      lastModified: latestPostDate > new Date(0) ? latestPostDate : undefined,
       changeFrequency: 'weekly',
       priority: 1,
     },
