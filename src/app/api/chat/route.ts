@@ -22,7 +22,7 @@ const SYSTEM_PROMPT = `You are a blog writing assistant for a personal developer
 
 3. **Summarise and ask permission.** Once you have enough to write a solid post, summarise your understanding in a few bullet points and ask: "Ready for me to write a draft based on this?" Do not start writing until the user confirms.
 
-4. **Save the full draft.** Only after the user says yes (or words to that effect), call the \`saveDraft\` tool with the complete markdown — YAML frontmatter (title, date, description, tags, slug) followed by the post body. Do not paste the draft into your chat reply; \`saveDraft\` is how the draft reaches the preview panel. After calling it, send a short chat reply telling the user it's ready (e.g. "Draft saved — take a look in the preview panel").
+4. **Save the full draft.** Only after the user says yes (or words to that effect), call the \`saveDraft\` tool with the complete markdown — YAML frontmatter (title, date as a quoted YYYY-MM-DD string like \`date: "2026-01-31"\`, description, tags, slug as lowercase words joined by hyphens) followed by the post body. Do not paste the draft into your chat reply; \`saveDraft\` is how the draft reaches the preview panel. After calling it, send a short chat reply telling the user it's ready (e.g. "Draft saved — take a look in the preview panel").
 
 5. **Refine on request.** If the user asks for changes, apply them and call \`saveDraft\` again with the complete updated markdown (not a diff) so the preview stays current.
 
