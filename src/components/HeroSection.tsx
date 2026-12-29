@@ -24,7 +24,7 @@ const staggerItem = {
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
   <motion.h2
     variants={staggerItem}
-    className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-6 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
+    className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-6 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
   >
     {children}
   </motion.h2>
@@ -113,9 +113,16 @@ const HeroSection = ({ children }: HeroSectionProps) => {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
   const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark");
-    setIsDark(!isDark);
+    const dark = document.documentElement.classList.toggle("dark");
+    setIsDark(dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {}
   };
 
   return (
@@ -132,7 +139,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
           variants={staggerContainer}
         >
           {/* Mobile: one compact row of icon links */}
-          <motion.nav variants={staggerItem} aria-label="Contact" className="flex md:hidden flex-1 items-center gap-5 px-4 py-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <motion.nav variants={staggerItem} aria-label="Contact" className="flex md:hidden flex-1 items-center gap-5 px-4 py-3 font-mono text-xs text-zinc-600 dark:text-zinc-400">
             <a href="mailto:cyrus2952@gmail.com" aria-label="Email cyrus2952@gmail.com" className="p-1 hover:text-primary transition-colors"><FiMail className="text-base" aria-hidden="true" /></a>
             <a href="https://github.com/mattekudacy" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="p-1 hover:text-primary transition-colors"><FiGithub className="text-base" aria-hidden="true" /></a>
             <span className="flex items-center gap-1.5"><FiMapPin aria-hidden="true" />Philippines</span>
@@ -140,22 +147,22 @@ const HeroSection = ({ children }: HeroSectionProps) => {
           {/* Desktop: labelled cells */}
           <div className="hidden md:grid flex-1 grid-cols-4">
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
-              <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>portfolio</p>
+              <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>portfolio</p>
               <a className="font-mono text-sm hover:text-primary transition-colors" href="https://mattekudacy.is-a.dev">mattekudacy.is-a.dev</a>
             </motion.div>
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
-              <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>contact</p>
+              <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>contact</p>
               <a className="font-mono text-sm hover:text-primary transition-colors" href="mailto:cyrus2952@gmail.com">cyrus2952@gmail.com</a>
             </motion.div>
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
-              <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>github</p>
+              <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>github</p>
               <a className="font-mono text-sm hover:text-primary transition-colors break-all" href="https://github.com/mattekudacy" target="_blank" rel="noopener noreferrer">github.com/mattekudacy</a>
             </motion.div>
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
-              <p className="font-mono text-xs text-gray-500 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>location</p>
+              <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>location</p>
               <p className="font-mono text-sm flex justify-between items-center gap-2">
                 <span>Philippines</span>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400 uppercase">{time}</span>
+                <span className="text-xs text-zinc-600 dark:text-zinc-400 uppercase">{time}</span>
               </p>
             </motion.div>
           </div>
@@ -164,7 +171,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            className="flex items-center justify-center px-4 md:px-5 border-l terminal-border md:border-l-0 text-zinc-500 dark:text-zinc-400 hover:text-primary transition-colors"
+            className="flex items-center justify-center px-4 md:px-5 border-l terminal-border md:border-l-0 text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors"
           >
             {isDark ? <FiSun className="text-lg" aria-hidden="true" /> : <FiMoon className="text-lg" aria-hidden="true" />}
           </motion.button>
@@ -195,7 +202,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
                 width={160}
                 height={160}
                 priority
-                className="w-32 h-32 md:w-40 md:h-40 rounded-full border-2 border-zinc-200 dark:border-zinc-800 saturate-[.85] [@media(hover:hover)]:hover:saturate-100 transition-all duration-500 object-cover relative"
+                className="w-32 h-32 md:w-40 md:h-40 rounded-full border-2 border-zinc-300 dark:border-zinc-800 saturate-[.85] [@media(hover:hover)]:hover:saturate-100 transition-all duration-500 object-cover relative"
                 src="/images/me-cropped.jpg"
               />
             </motion.div>
@@ -208,14 +215,14 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               <h1 className="font-mono text-3xl md:text-5xl font-light text-zinc-900 dark:text-white mb-2">
                 &lt;Cyrus Mante&gt;
               </h1>
-              <p className="font-mono text-zinc-500 dark:text-zinc-400 text-lg md:text-xl font-light">
+              <p className="font-mono text-zinc-600 dark:text-zinc-400 text-lg md:text-xl font-light">
                 <span aria-hidden="true">//</span>ml engineer
               </p>
               <a
                 href="https://docs.google.com/document/d/1DhbWY81LX608xCGZq3zYWxomhyi0VqsXO1zBR0d8UHQ/preview"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono inline-block mt-4 border border-zinc-200 dark:border-zinc-800 hover:border-primary px-4 py-2 text-xs text-zinc-500 dark:text-zinc-400 hover:text-primary transition-colors"
+                className="font-mono inline-block mt-4 border border-zinc-300 dark:border-zinc-800 hover:border-primary px-4 py-2 text-xs text-zinc-600 dark:text-zinc-400 hover:text-primary transition-colors"
               >
                 [view_resume]
               </a>
@@ -259,8 +266,8 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               <ul className="grid md:grid-cols-2 gap-4">
                 {talks.map((talk) => (
                   <motion.li key={talk.href} variants={staggerItem}>
-                    <Link href={talk.href} className="group block h-full border border-zinc-200 dark:border-zinc-800 p-4 hover:border-primary transition-colors">
-                      <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{talk.event}</p>
+                    <Link href={talk.href} className="group block h-full border border-zinc-300 dark:border-zinc-800 p-4 hover:border-primary transition-colors">
+                      <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400">{talk.event}</p>
                       <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-primary transition-colors">{talk.title}</p>
                     </Link>
                   </motion.li>
@@ -282,9 +289,9 @@ const HeroSection = ({ children }: HeroSectionProps) => {
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6 gap-y-1 mb-3">
                       <h3>
                         <span className="font-medium text-zinc-900 dark:text-zinc-100">{job.org}</span>
-                        <span className="font-mono text-sm text-zinc-500 dark:text-zinc-400 ml-2"><span aria-hidden="true">//</span>{job.role}</span>
+                        <span className="font-mono text-sm text-zinc-600 dark:text-zinc-400 ml-2"><span aria-hidden="true">//</span>{job.role}</span>
                       </h3>
-                      <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">{job.dates}</span>
+                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400 shrink-0">{job.dates}</span>
                     </div>
                     <ul className="space-y-2">
                       {job.bullets.map((b) => (
@@ -309,27 +316,27 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               <SectionHeading><span aria-hidden="true">//</span>technologies</SectionHeading>
               <motion.div variants={staggerItem} className="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-6">
                 <div>
-                  <p className="font-mono font-medium text-xs text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-widest">AI/ML</p>
+                  <p className="font-mono font-medium text-xs text-zinc-600 dark:text-zinc-400 mb-2 uppercase tracking-widest">AI/ML</p>
                   <p className="text-sm font-light">Python, TensorFlow, PyTorch, Scikit-learn</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-xs text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-widest">Frontend</p>
+                  <p className="font-mono font-medium text-xs text-zinc-600 dark:text-zinc-400 mb-2 uppercase tracking-widest">Frontend</p>
                   <p className="text-sm font-light">React, Next.js, TypeScript, TailwindCSS</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-xs text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-widest">Backend</p>
+                  <p className="font-mono font-medium text-xs text-zinc-600 dark:text-zinc-400 mb-2 uppercase tracking-widest">Backend</p>
                   <p className="text-sm font-light">Node.js, Django, FastAPI, PostgreSQL</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-xs text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-widest">Cloud</p>
+                  <p className="font-mono font-medium text-xs text-zinc-600 dark:text-zinc-400 mb-2 uppercase tracking-widest">Cloud</p>
                   <p className="text-sm font-light">AWS, Docker, GCP, Azure</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-xs text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-widest">Coding Assistants</p>
+                  <p className="font-mono font-medium text-xs text-zinc-600 dark:text-zinc-400 mb-2 uppercase tracking-widest">Coding Assistants</p>
                   <p className="text-sm font-light">Claude Code, Codex, Ollama</p>
                 </div>
                 <div>
-                  <p className="font-mono font-medium text-xs text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-widest">AI Agent Stack</p>
+                  <p className="font-mono font-medium text-xs text-zinc-600 dark:text-zinc-400 mb-2 uppercase tracking-widest">AI Agent Stack</p>
                   <p className="text-sm font-light">LangChain, LangGraph, Langfuse</p>
                 </div>
               </motion.div>
