@@ -164,7 +164,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
         </motion.header>
 
         {/* Main content */}
-        <main className="px-6 pt-6 pb-16 md:px-12 md:pt-12 max-w-3xl mx-auto box-content">
+        <main className="px-6 pt-6 pb-16 md:px-12 md:pt-12 max-w-4xl">
           {/* Hero - Profile + Name */}
           <section className="flex flex-col md:flex-row items-center gap-6 md:gap-8 mb-12 md:mb-16 mt-4 md:mt-8">
             <motion.div
