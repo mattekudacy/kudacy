@@ -1,30 +1,12 @@
-import { createOpenAI } from '@ai-sdk/openai'
+import { checkAgentAuth } from '@/lib/agent-auth'
+import { groq } from '@ai-sdk/groq'
 import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, streamText, stepCountIs, UIMessage } from 'ai'
 import { agentTools, RESEARCH_TOOL_NAMES } from '@/lib/agent-tools'
 
-// Ollama exposes an OpenAI-compatible endpoint, so we can reuse @ai-sdk/openai
-// as the client and just point it at Ollama instead of OpenAI.
-//
-// - Self-hosted Ollama: OLLAMA_BASE_URL=http://<your-host>:11434/v1 (OLLAMA_API_KEY optional,
-//   only needed if you've put the server behind auth)
-// - Ollama's hosted cloud models: OLLAMA_BASE_URL=https://ollama.com/v1, OLLAMA_API_KEY=<your key>
-//
-// Set OLLAMA_BASE_URL / OLLAMA_API_KEY / OLLAMA_MODEL as env vars in Vercel (Project Settings ->
-// Environment Variables) — nothing else in this file needs to change per-environment.
-const ollamaProvider = createOpenAI({
-  baseURL: process.env.OLLAMA_BASE_URL ?? 'https://ollama.com/v1',
-  apiKey: process.env.OLLAMA_API_KEY,
-})
-
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'gpt-oss:120b'
-
-// Calling ollamaProvider(...) directly targets OpenAI's newer Responses API (item-based
-// conversation state — "item_reference" etc.), which Ollama's OpenAI-compatible endpoint
-// does not implement; it only speaks the classic Chat Completions API. .chat(...) forces
-// that. Using the wrong one works fine on the first turn (nothing to reference yet) and
-// breaks as soon as there's prior tool-call history to carry forward — surfacing as
-// "unknown input item type: item_reference" starting on the 2nd message.
-const ollama = ollamaProvider.chat(OLLAMA_MODEL)
+// Groq-hosted model. Reads GROQ_API_KEY from the environment automatically.
+// Set GROQ_MODEL in Vercel to switch models; it must support tool calling.
+const GROQ_MODEL = process.env.GROQ_MODEL ?? 'openai/gpt-oss-120b'
+const model = groq(GROQ_MODEL)
 
 // See the prepareStep comment below for how these two work together.
 const MAX_TOOL_STEPS = 3
@@ -86,10 +68,8 @@ function textOnlyResponse(text: string) {
 }
 
 export async function POST(req: Request) {
-  const secret = req.headers.get('x-secret')
-  if (!secret || secret !== process.env.AGENT_PASSWORD) {
-    return new Response('Unauthorized', { status: 401 })
-  }
+  const denied = checkAgentAuth(req)
+  if (denied) return denied
 
   let messages: UIMessage[]
   try {
@@ -100,10 +80,9 @@ export async function POST(req: Request) {
 
   // Fail fast with a message the user can actually see, instead of the model
   // provider returning a cryptic 401 several seconds into "thinking...".
-  const baseURL = process.env.OLLAMA_BASE_URL ?? 'https://ollama.com/v1'
-  if (baseURL.includes('ollama.com') && !process.env.OLLAMA_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return textOnlyResponse(
-      "⚠️ Agent error: OLLAMA_API_KEY is not set. It's required for https://ollama.com/v1 (Ollama's hosted cloud). Add it in Vercel → Project Settings → Environment Variables and redeploy.",
+      "⚠️ Agent error: GROQ_API_KEY is not set. Add it in Vercel → Project Settings → Environment Variables and redeploy.",
     )
   }
 
@@ -117,7 +96,7 @@ export async function POST(req: Request) {
   })
 
   const result = streamText({
-    model: ollama,
+    model,
     system: SYSTEM_PROMPT,
     messages: modelMessages,
     tools: agentTools,

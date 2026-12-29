@@ -1,3 +1,4 @@
+import { checkAgentAuth, isValidSlug } from '@/lib/agent-auth'
 import { Octokit } from '@octokit/rest'
 
 const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN })
@@ -7,14 +8,15 @@ const REPO = 'kudacy'
 const BRANCH = 'main'
 
 export async function POST(req: Request) {
-  const secret = req.headers.get('x-secret')
-  if (!secret || secret !== process.env.AGENT_PASSWORD) {
-    return new Response('Unauthorized', { status: 401 })
-  }
+  const denied = checkAgentAuth(req)
+  if (denied) return denied
 
   const { content, slug } = await req.json()
   if (!content || !slug) {
     return Response.json({ error: 'content and slug are required' }, { status: 400 })
+  }
+  if (!isValidSlug(slug)) {
+    return Response.json({ error: 'Invalid slug (use lowercase letters, numbers and hyphens)' }, { status: 400 })
   }
 
   const path = `src/data/posts/${slug}.md`
@@ -44,14 +46,15 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  const secret = req.headers.get('x-secret')
-  if (!secret || secret !== process.env.AGENT_PASSWORD) {
-    return new Response('Unauthorized', { status: 401 })
-  }
+  const denied = checkAgentAuth(req)
+  if (denied) return denied
 
   const { slug } = await req.json()
   if (!slug) {
     return Response.json({ error: 'slug is required' }, { status: 400 })
+  }
+  if (!isValidSlug(slug)) {
+    return Response.json({ error: 'Invalid slug' }, { status: 400 })
   }
 
   const path = `src/data/posts/${slug}.md`

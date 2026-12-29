@@ -27,7 +27,7 @@ const ContactSection = () => {
         variants={staggerItem}
         className="font-mono text-xs text-gray-500 dark:text-gray-500 mb-2 font-medium uppercase tracking-widest border-l-2 border-primary/40 pl-3"
       >
-        //contact
+        <span aria-hidden="true">//</span>contact
       </motion.h2>
       <motion.p variants={staggerItem} className="text-zinc-500 dark:text-zinc-600 text-sm mb-8 font-light">
         have a project in mind? i&apos;d love to hear about it.
