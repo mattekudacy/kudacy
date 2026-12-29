@@ -164,7 +164,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
         </motion.header>
 
         {/* Main content */}
-        <main className="px-6 pt-6 pb-16 md:px-12 md:pt-12">
+        <main className="px-6 pt-6 pb-16 md:px-12 md:pt-12 max-w-3xl mx-auto box-content">
           {/* Hero - Profile + Name */}
           <section className="flex flex-col md:flex-row items-center gap-6 md:gap-8 mb-12 md:mb-16 mt-4 md:mt-8">
             <motion.div
@@ -225,7 +225,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
               variants={staggerContainer}
             >
               <SectionHeading><span aria-hidden="true">//</span>about</SectionHeading>
-              <div className="space-y-4 text-zinc-700 dark:text-zinc-400 leading-relaxed max-w-2xl font-light">
+              <div className="space-y-4 text-zinc-700 dark:text-zinc-400 leading-relaxed font-light">
                 <motion.p variants={staggerItem}>
                   hi, i&apos;m Cyrus — cy for short. i build AI systems end-to-end:
                   from messy data and model experiments all the way to deployed
