@@ -1,86 +1,116 @@
-# Cyrus Mante - Portfolio Website
+# Cyrus Mante — Portfolio
 
-## 🛠️ Tech Stack
+Personal portfolio and blog of Cyrus Mante, ML Engineer.
 
-- **Framework**: Next.js 15 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Fonts**: Geist Sans & Geist Mono
-- **Development**: ESLint for code quality
+**Live:** https://mattekudacy.is-a.dev
 
-## 🏃‍♂️ Getting Started
+## Tech stack
 
-1. Clone the repository:
+- **Framework:** Next.js 15 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS, Framer Motion; fonts are JetBrains Mono and Outfit via `next/font`
+- **Blog:** Markdown files in `src/data/posts`, rendered with remark/rehype (raw HTML is sanitized)
+- **Blog agent:** Vercel AI SDK v6 with Groq, plus Tavily web search and GitHub tools
+- **Hosting:** Vercel
+
+## Getting started
+
 ```bash
-git clone <repository-url>
-cd my-portfolio
-```
-
-2. Install dependencies:
-```bash
+git clone https://github.com/mattekudacy/kudacy.git
+cd kudacy
 npm install
-```
-
-3. Run the development server:
-```bash
+cp .env.example .env.local   # only needed for the blog agent
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) to view the website.
+Open http://localhost:3000.
 
-## 📁 Project Structure
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build (also runs ESLint and the type check) |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Environment variables
+
+Only the blog agent needs these; the rest of the site runs without them. Set them in `.env.local` locally and in **Vercel → Project Settings → Environment Variables** (Production and Preview) for deployments. GitHub repo secrets are not used.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `AGENT_PASSWORD` | Yes | Password for `/blog-agent`. If unset, the agent API returns 503 |
+| `GROQ_API_KEY` | Yes | Groq API key for the agent's model ([console.groq.com](https://console.groq.com/keys)) |
+| `GROQ_MODEL` | No | Groq model with tool calling. Default `openai/gpt-oss-120b` |
+| `GITHUB_TOKEN` | Yes | Fine-grained token with Contents read/write on this repo. Used to publish posts, upload images and read repo files |
+| `TAVILY_API_KEY` | No | Enables the agent's web search |
+
+## Project structure
 
 ```
 src/
 ├── app/
-│   ├── globals.css      # Global styles
-│   ├── layout.tsx       # Root layout
-│   └── page.tsx         # Home page
-└── components/
-    ├── Navbar.tsx       # Navigation component
-    ├── HeroSection.tsx  # Hero/intro section
-    ├── AboutSection.tsx # About me section
-    ├── ProjectsSection.tsx # Projects showcase
-    ├── ContactSection.tsx  # Contact form
-    └── Footer.tsx       # Footer component
+│   ├── page.tsx              # Home page
+│   ├── layout.tsx            # Root layout, metadata, structured data
+│   ├── blog/                 # Blog index and post pages
+│   ├── blog-agent/           # Password-protected writing assistant
+│   ├── api/
+│   │   ├── chat/             # Agent chat (Groq, streaming, tools)
+│   │   ├── publish/          # Commit or delete a post via GitHub
+│   │   ├── upload/           # Commit a blog image via GitHub
+│   │   └── blog/             # Read posts (used by the agent UI)
+│   ├── opengraph-image.tsx   # Generated social-share image
+│   ├── sitemap.ts, robots.ts
+│   └── globals.css
+├── components/
+│   ├── HeroSection.tsx       # Intro, experience, skills
+│   ├── ProjectsSection.tsx   # Projects list
+│   ├── BlogSection.tsx       # Latest posts
+│   ├── ContactSection.tsx
+│   ├── Footer.tsx
+│   └── blog-agent/           # Chat, preview and password UI
+├── lib/
+│   ├── posts.ts              # Markdown loading and rendering
+│   ├── agent-auth.ts         # Agent password check, rate limit, slug validation
+│   └── agent-tools.ts        # Agent tools: web search, GitHub search/read, saveDraft
+└── data/
+    ├── posts/                # Blog posts (*.md)
+    └── resume.md
+public/images/                # Portrait and blog images (WebP)
 ```
 
-## 🎨 Customization
+## Writing blog posts
 
-### Colors
-The portfolio uses a consistent color scheme:
-- Primary: `#06b6d4` (cyan-500)
-- Background: `#111827` (gray-900)
-- Secondary Background: `#1f2937` (gray-800)
-- Text: `#ffffff` (white) and `#9ca3af` (gray-400)
+### By hand
 
-### Content
-To customize the content:
-1. Update personal information in `HeroSection.tsx`
-2. Modify projects in `ProjectsSection.tsx`
-3. Update skills and services in `AboutSection.tsx`
-4. Change contact information in `ContactSection.tsx`
+Add `src/data/posts/<slug>.md`:
 
-## 📱 Responsive Design
+```markdown
+---
+title: "Post title"
+date: "2026-01-31"
+description: "One-sentence summary for the blog list and search results."
+tags: ["Python", "AI"]
+slug: "post-title"
+---
 
-The portfolio is fully responsive with breakpoints:
-- Mobile: Default (< 768px)
-- Tablet: `md:` (≥ 768px)
-- Desktop: `lg:` (≥ 1024px
+Post body in Markdown. Images can use HTML for sizing:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+<img src="/images/blog/photo.webp" width="600" alt="What the photo shows" style="display:block; margin:0 auto;" />
+```
 
-## Learn More
+- The slug must be lowercase letters, numbers and hyphens, and match the file name.
+- Quote the date.
+- Give every image a real `alt` description.
+- Convert photos to WebP at 1200px or less, e.g. `magick in.jpg -auto-orient -strip -resize '1200x1200>' -quality 80 out.webp`.
 
-To learn more about Next.js, take a look at the following resources:
+### With the blog agent
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Open `/blog-agent` and enter `AGENT_PASSWORD`.
+2. Describe the topic. The agent asks a few questions, can look things up on the web or in this repo, and writes a draft once you approve.
+3. Review the draft in the preview panel and ask for changes.
+4. **Publish** commits the post to `main`, and Vercel redeploys within a minute or two. Selecting a post and deleting it removes it the same way.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Image uploads accept JPEG, PNG, WebP and GIF up to 5 MB. Each file gets a random suffix, so uploads never overwrite existing images.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel deploys `main` automatically and builds a preview for every pull request. `kudacy.vercel.app` redirects permanently to `mattekudacy.is-a.dev` (see `next.config.ts`), which also sets the security headers.
