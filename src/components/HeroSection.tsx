@@ -126,7 +126,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
         >
           {/* Mobile: one compact row of icon links */}
           <motion.nav variants={staggerItem} aria-label="Contact" className="flex md:hidden flex-1 items-center gap-5 px-4 py-3 font-mono text-xs text-zinc-600 dark:text-zinc-400">
-            <a href="mailto:cyrus2952@gmail.com" aria-label="Email cyrus2952@gmail.com" className="p-1 hover:text-primary transition-colors"><FiMail className="text-base" aria-hidden="true" /></a>
+            <a href="mailto:hello.cyrusm@gmail.com" aria-label="Email hello.cyrusm@gmail.com" className="p-1 hover:text-primary transition-colors"><FiMail className="text-base" aria-hidden="true" /></a>
             <a href="https://github.com/mattekudacy" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="p-1 hover:text-primary transition-colors"><FiGithub className="text-base" aria-hidden="true" /></a>
             <span className="flex items-center gap-1.5"><FiMapPin aria-hidden="true" />Philippines</span>
           </motion.nav>
@@ -134,7 +134,7 @@ const HeroSection = ({ children }: HeroSectionProps) => {
           <div className="hidden md:grid flex-1 grid-cols-3">
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
               <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>contact</p>
-              <a className="font-mono text-sm hover:text-primary transition-colors" href="mailto:cyrus2952@gmail.com">cyrus2952@gmail.com</a>
+              <a className="font-mono text-sm hover:text-primary transition-colors" href="mailto:hello.cyrusm@gmail.com">hello.cyrusm@gmail.com</a>
             </motion.div>
             <motion.div variants={staggerItem} className="p-6 border-r terminal-border">
               <p className="font-mono text-xs text-gray-600 dark:text-zinc-400 mb-1"><span aria-hidden="true">//</span>github</p>

@@ -35,11 +35,11 @@ const ContactSection = () => {
       <div className="divide-y divide-zinc-300 dark:divide-zinc-800/60">
         <motion.a
           variants={staggerItem}
-          href="mailto:cyrus2952@gmail.com"
+          href="mailto:hello.cyrusm@gmail.com"
           className="flex items-center gap-4 text-zinc-700 dark:text-zinc-400 hover:text-primary transition-colors text-sm py-4 first:pt-0"
         >
           <FaEnvelope className="text-zinc-600 dark:text-zinc-400 flex-shrink-0" />
-          <span>cyrus2952@gmail.com</span>
+          <span>hello.cyrusm@gmail.com</span>
         </motion.a>
 
         <motion.a

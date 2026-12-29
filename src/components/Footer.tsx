@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="flex gap-8 text-xs">
           <a className="hover:text-primary transition-colors" href="https://github.com/mattekudacy" target="_blank" rel="noopener noreferrer">GITHUB</a>
           <a className="hover:text-primary transition-colors" href="https://linkedin.com/in/cyrusmante" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-          <a className="hover:text-primary transition-colors" href="mailto:cyrus2952@gmail.com">EMAIL</a>
+          <a className="hover:text-primary transition-colors" href="mailto:hello.cyrusm@gmail.com">EMAIL</a>
         </div>
       </div>
     </footer>
