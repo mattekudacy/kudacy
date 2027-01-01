@@ -44,20 +44,6 @@ export const metadata: Metadata = {
   },
 };
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Cyrus Mante",
-  url: SITE_URL,
-  image: `${SITE_URL}/images/me-cropped.jpg`,
-  description: "ML Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
-  jobTitle: "ML Engineer",
-  sameAs: [
-    "https://github.com/mattekudacy",
-    "https://linkedin.com/in/cyrusmante",
-  ],
-};
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -87,10 +73,6 @@ export default function RootLayout({
       <body
         className={`${jetbrainsMono.variable} ${outfit.variable} font-sans bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-300 min-h-screen antialiased selection:bg-primary/30`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
