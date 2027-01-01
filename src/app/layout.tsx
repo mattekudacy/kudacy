@@ -49,6 +49,8 @@ const personSchema = {
   "@type": "Person",
   name: "Cyrus Mante",
   url: SITE_URL,
+  image: `${SITE_URL}/images/me-cropped.jpg`,
+  description: "ML Engineer specializing in machine learning, deep learning, and intelligent system architecture.",
   jobTitle: "ML Engineer",
   sameAs: [
     "https://github.com/mattekudacy",
